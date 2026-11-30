@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101018"><title>Instangram</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand" id="brand">Instangram<span>✦</span></div>
+    <nav>
+      <button class="nav active" data-page="home"><b>⌂</b> Home</button>
+      <button class="nav" data-page="search"><b>⌕</b> Search</button>
+      <button class="nav" data-page="reels"><b>▣</b> Reels</button>
+      <button class="nav" data-page="messages"><b>➤</b> Messages</button>
+      <button class="nav" data-page="create"><b>＋</b> Create</button>
+      <button class="nav" data-page="profile"><b>◉</b> Profile</button>
+    </nav>
+    <div class="side-bottom"><span class="tiny-dot"></span><span id="sideUser">Welcome</span><button id="logoutBtn" class="text-btn">Log out</button></div>
+  </aside>
+  <main class="main">
+    <header class="mobile-head"><span class="brand">Instangram<span>✦</span></span><button data-page="messages" class="icon-btn">➤</button></header>
+    <section id="page-home" class="page">
+      <div class="topline"><div><p class="eyebrow">YOUR COMMUNITY</p><h1>Good things happen here.</h1></div><button class="primary" data-page="create">＋ Create post</button></div>
+      <div class="stories" id="stories"><div class="story"><div class="story-ring add">＋</div><small>Your story</small></div></div>
+      <div class="feed-layout"><div><div id="feed" class="feed"></div></div><aside class="right-rail"><div class="profile-mini"><div class="avatar big" id="miniAvatar">I</div><div><b id="miniName">Your profile</b><small id="miniHandle">@username</small></div></div><div class="rail-card"><b>Make it yours</b><p>Update your bio and profile details anytime.</p><button class="outline" data-page="profile">Edit profile</button></div><p class="muted footnote">A place to share, connect and create.</p></aside></div>
+    </section>
+    <section id="page-reels" class="page hidden"><div class="topline"><div><p class="eyebrow">SHORT VIDEOS</p><h1>Reels</h1></div><button class="primary" data-page="create">＋ Add reel</button></div><div id="reels" class="reels-grid"></div></section>
+    <section id="page-search" class="page hidden"><p class="eyebrow">DISCOVER PEOPLE</p><h1>Find your people.</h1><div class="searchbar"><span>⌕</span><input id="searchInput" placeholder="Search usernames or names..."></div><div id="searchResults" class="people-list"></div></section>
+    <section id="page-create" class="page hidden"><p class="eyebrow">CREATE SOMETHING</p><h1>Share a moment.</h1><form id="postForm" class="form-card"><label class="upload-box" for="mediaInput"><span class="upload-icon">＋</span><b>Choose a photo or video</b><small>JPG, PNG, GIF, WEBP, MP4, WEBM or MOV · max 50 MB</small><input id="mediaInput" type="file" accept="image/*,video/*" required></label><div id="preview" class="preview"></div><label>Caption<textarea id="caption" maxlength="2200" placeholder="Write a caption..."></textarea></label><button class="primary full" type="submit">Share post</button><p class="form-note" id="postStatus"></p></form></section>
+    <section id="page-messages" class="page hidden"><p class="eyebrow">YOUR INBOX</p><h1>Messages</h1><div class="chat-shell"><div class="chat-list"><div class="chat-title">Chats</div><div id="chatPeople" class="muted">Search for someone to start a conversation.</div></div><div class="chat-window"><div id="chatHeader" class="chat-title">Choose a conversation</div><div id="chatMessages" class="chat-messages"><div class="empty">Your conversations will appear here.</div></div><form id="messageForm" class="message-form"><input id="messageInput" placeholder="Write a message..." autocomplete="off"><button class="primary" type="submit">Send</button></form></div></div></section>
+    <section id="page-profile" class="page hidden"><p class="eyebrow">YOUR SPACE</p><h1>Profile</h1><div class="profile-card"><div class="avatar profile-avatar" id="profileAvatar">I</div><div><h2 id="profileName">Your name</h2><p id="profileHandle" class="muted">@username</p><p id="profileBio"></p></div></div><form id="profileForm" class="form-card narrow"><label>Display name<input id="displayName" maxlength="50"></label><label>Bio<textarea id="bio" maxlength="160" placeholder="Tell people about yourself..."></textarea></label><button class="primary" type="submit">Save profile</button><p id="profileStatus" class="form-note"></p></form><h2 class="section-title">Your posts</h2><div id="myPosts" class="reels-grid"></div></section>
+    <section id="page-user" class="page hidden"><button class="text-btn" data-page="search">← Back</button><div id="userProfile"></div><div id="userPosts" class="reels-grid"></div></section>
+  </main>
+</div>
+<div id="authScreen" class="auth-screen">
+  <div class="auth-art"><div class="art-orb orb-one"></div><div class="art-orb orb-two"></div><div class="art-copy"><div class="brand">Instangram<span>✦</span></div><h1 id="welcomeTitle">Share what you love.</h1><p id="welcomeText">Connect with friends, discover creators and share your moments.</p><div class="art-tags"><span>✦ Create</span><span>♡ Connect</span><span>▶ Discover</span></div></div></div>
+  <div class="auth-panel"><div class="auth-box"><div class="brand mobile-brand">Instangram<span>✦</span></div><div class="auth-tabs"><button id="loginTab" class="selected">Log in</button><button id="signupTab">Create account</button></div>
+    <form id="loginForm"><h2>Welcome back</h2><p class="muted">Log in to your Instangram account.</p><label>Username or email<input name="identity" required autocomplete="username" placeholder="Your username or email"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label><button class="primary full">Log in</button></form>
+    <form id="signupForm" class="hidden"><h2>Join Instangram</h2><p class="muted">Create your own little corner of the internet.</p><label>Display name<input name="display_name" required maxlength="50" placeholder="Your name"></label><label>Username<input name="username" required minlength="3" maxlength="24" placeholder="choose_a_username"></label><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" required minlength="8" placeholder="At least 8 characters"></label><button class="primary full">Create account</button></form><p id="authStatus" class="form-note"></p><small class="legal">By continuing, you agree to use Instangram respectfully.</small></div></div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/config.js"></script><script src="/app.js"></script>
+</body></html>
